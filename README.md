@@ -59,7 +59,7 @@ Para rodar os testes:
 Incrementos diários pequenos, cada um com seu commit:
 
 - [x] **Dia 1** — Esqueleto do projeto: Spring Boot, H2, README e teste de contexto
-- [ ] **Dia 2** — Entidade `Jogo` e repositório JPA
+- [x] **Dia 2** — Entidade `Jogo` e repositório JPA
 - [ ] **Dia 3** — Endpoints de criação e listagem (`POST`/`GET /jogos`)
 - [ ] **Dia 4** — Busca por id, atualização e exclusão (`GET`/`PUT`/`DELETE /jogos/{id}`)
 - [ ] **Dia 5** — Validação dos campos e tratamento de erros
