@@ -18,7 +18,7 @@ Um CRUD completo de jogos, com:
 | `nota` | Minha avaliação, de 0 a 10 |
 | `curiosidadeHistorica` | O fato histórico real por trás do jogo |
 
-Exemplo do cadastro que a API vai aceitar:
+Exemplo do cadastro que a API aceita:
 
 ```json
 {
@@ -29,6 +29,23 @@ Exemplo do cadastro que a API vai aceitar:
   "curiosidadeHistorica": "Edward Kenway é fictício, mas Nassau foi uma república pirata real entre 1706 e 1718."
 }
 ```
+
+## 🔌 Endpoints
+
+| Método | Rota | O que faz |
+|---|---|---|
+| `POST` | `/jogos` | Cadastra um jogo e responde `201 Created` com o `Location` dele |
+| `GET` | `/jogos` | Lista o catálogo inteiro |
+
+```bash
+curl -X POST http://localhost:8080/jogos \
+  -H "Content-Type: application/json" \
+  -d '{"titulo":"Assassin'\''s Creed IV: Black Flag","plataforma":"PC","status":"ZERADO","nota":9,"curiosidadeHistorica":"Edward Kenway é fictício, mas Nassau foi uma república pirata real entre 1706 e 1718."}'
+
+curl http://localhost:8080/jogos
+```
+
+Busca por id, edição, exclusão e validação dos campos entram nos próximos dias do roteiro abaixo.
 
 ## 🛠️ Stack
 
@@ -60,7 +77,7 @@ Incrementos diários pequenos, cada um com seu commit:
 
 - [x] **Dia 1** — Esqueleto do projeto: Spring Boot, H2, README e teste de contexto
 - [x] **Dia 2** — Entidade `Jogo` e repositório JPA
-- [ ] **Dia 3** — Endpoints de criação e listagem (`POST`/`GET /jogos`)
+- [x] **Dia 3** — Endpoints de criação e listagem (`POST`/`GET /jogos`)
 - [ ] **Dia 4** — Busca por id, atualização e exclusão (`GET`/`PUT`/`DELETE /jogos/{id}`)
 - [ ] **Dia 5** — Validação dos campos e tratamento de erros
 - [ ] **Dia 6** — Filtros por status e plataforma
