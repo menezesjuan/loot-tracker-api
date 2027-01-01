@@ -36,6 +36,9 @@ Exemplo do cadastro que a API aceita:
 |---|---|---|
 | `POST` | `/jogos` | Cadastra um jogo e responde `201 Created` com o `Location` dele |
 | `GET` | `/jogos` | Lista o catálogo inteiro |
+| `GET` | `/jogos/{id}` | Busca um jogo pelo id (`404` se não existir) |
+| `PUT` | `/jogos/{id}` | Substitui os dados de um jogo (`404` se não existir) |
+| `DELETE` | `/jogos/{id}` | Exclui um jogo e responde `204 No Content` (`404` se não existir) |
 
 ```bash
 curl -X POST http://localhost:8080/jogos \
@@ -43,9 +46,17 @@ curl -X POST http://localhost:8080/jogos \
   -d '{"titulo":"Assassin'\''s Creed IV: Black Flag","plataforma":"PC","status":"ZERADO","nota":9,"curiosidadeHistorica":"Edward Kenway é fictício, mas Nassau foi uma república pirata real entre 1706 e 1718."}'
 
 curl http://localhost:8080/jogos
+
+curl http://localhost:8080/jogos/1
+
+curl -X PUT http://localhost:8080/jogos/1 \
+  -H "Content-Type: application/json" \
+  -d '{"titulo":"Assassin'\''s Creed IV: Black Flag","plataforma":"PC","status":"ZERADO","nota":10,"curiosidadeHistorica":"Edward Kenway é fictício, mas Nassau foi uma república pirata real entre 1706 e 1718."}'
+
+curl -X DELETE http://localhost:8080/jogos/1
 ```
 
-Busca por id, edição, exclusão e validação dos campos entram nos próximos dias do roteiro abaixo.
+Validação dos campos e tratamento de erros entram no próximo dia do roteiro abaixo.
 
 ## 🛠️ Stack
 
@@ -78,7 +89,7 @@ Incrementos diários pequenos, cada um com seu commit:
 - [x] **Dia 1** — Esqueleto do projeto: Spring Boot, H2, README e teste de contexto
 - [x] **Dia 2** — Entidade `Jogo` e repositório JPA
 - [x] **Dia 3** — Endpoints de criação e listagem (`POST`/`GET /jogos`)
-- [ ] **Dia 4** — Busca por id, atualização e exclusão (`GET`/`PUT`/`DELETE /jogos/{id}`)
+- [x] **Dia 4** — Busca por id, atualização e exclusão (`GET`/`PUT`/`DELETE /jogos/{id}`)
 - [ ] **Dia 5** — Validação dos campos e tratamento de erros
 - [ ] **Dia 6** — Filtros por status e plataforma
 - [ ] **Dia 7** — Testes do CRUD
